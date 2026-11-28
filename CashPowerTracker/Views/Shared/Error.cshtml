@@ -1,0 +1,10 @@
+@model ErrorViewModel
+@{
+    ViewData["Title"] = "Error";
+}
+<h2 class="text-danger">Sorry, an error occurred.</h2>
+<p>Please try again. If the problem continues, check that SQL Server Express is running.</p>
+@if (Model?.ShowRequestId ?? false)
+{
+    <p><small>Request ID: @Model.RequestId</small></p>
+}
