@@ -54,3 +54,9 @@ All controllers except Home and Account require sign-in, and every query is filt
 - Days units last = latest reading / average; run-out date = latest reading date + days units last
 - Days left = run-out date - today; reminder when days left <= threshold
 - Monthly units used: each period between two readings is counted in the month of the later reading
+
+## Design credit
+The page layout (navigation bar, dashboard cards, centred sign-in form) is based on the
+[Bootstrap Examples](https://getbootstrap.com/docs/5.3/examples/) (Dashboard, Headers, Sign-in),
+using the Bootstrap 5 files already in `wwwroot/lib`. Bootstrap and its examples are © The Bootstrap Authors,
+released under the [MIT License](https://github.com/twbs/bootstrap/blob/main/LICENSE).

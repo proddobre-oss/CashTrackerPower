@@ -1,3 +1,12 @@
+/* Cash Power Tracker theme: navy primary, amber accent, light grey background.
+   Layout ideas based on Bootstrap Examples (https://getbootstrap.com/docs/5.3/examples/). */
+:root {
+  --cpt-navy: #14213d;
+  --cpt-navy-light: #1f3460;
+  --cpt-amber: #fca311;
+  --cpt-bg: #f3f5f8;
+}
+
 html {
   font-size: 14px;
 }
@@ -8,24 +17,122 @@ html {
   }
 }
 
-.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
-  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
-}
-
-html {
-  position: relative;
-  min-height: 100%;
-}
-
 body {
-  margin-bottom: 60px;
+  background-color: var(--cpt-bg);
 }
 
-.form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
-  color: var(--bs-secondary-color);
-  text-align: end;
+/* Navigation bar */
+.cpt-navbar {
+  background-color: var(--cpt-navy);
 }
 
-.form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
-  text-align: start;
+.cpt-navbar .navbar-brand {
+  font-weight: 600;
+}
+
+.cpt-navbar .navbar-brand svg {
+  color: var(--cpt-amber);
+}
+
+.cpt-navbar .nav-link.active {
+  color: #fff;
+  border-bottom: 2px solid var(--cpt-amber);
+}
+
+/* Navy buttons and amber accent */
+.btn-primary {
+  --bs-btn-bg: var(--cpt-navy);
+  --bs-btn-border-color: var(--cpt-navy);
+  --bs-btn-hover-bg: var(--cpt-navy-light);
+  --bs-btn-hover-border-color: var(--cpt-navy-light);
+  --bs-btn-active-bg: var(--cpt-navy-light);
+  --bs-btn-active-border-color: var(--cpt-navy-light);
+}
+
+.btn-outline-primary {
+  --bs-btn-color: var(--cpt-navy);
+  --bs-btn-border-color: var(--cpt-navy);
+  --bs-btn-hover-bg: var(--cpt-navy);
+  --bs-btn-hover-border-color: var(--cpt-navy);
+  --bs-btn-active-bg: var(--cpt-navy);
+  --bs-btn-active-border-color: var(--cpt-navy);
+}
+
+.btn-accent {
+  --bs-btn-color: #000;
+  --bs-btn-bg: var(--cpt-amber);
+  --bs-btn-border-color: var(--cpt-amber);
+  --bs-btn-hover-color: #000;
+  --bs-btn-hover-bg: #e8930a;
+  --bs-btn-hover-border-color: #e8930a;
+  --bs-btn-active-bg: #e8930a;
+  --bs-btn-active-border-color: #e8930a;
+}
+
+.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-select:focus {
+  box-shadow: 0 0 0 0.25rem rgba(252, 163, 17, 0.4);
+}
+
+/* White rounded cards with a soft shadow */
+.card {
+  border: 0;
+  border-radius: 0.75rem;
+  box-shadow: 0 0.125rem 0.5rem rgba(20, 33, 61, 0.08);
+}
+
+.page-header {
+  border-left: 4px solid var(--cpt-amber);
+}
+
+.stat-label {
+  color: #5c6370;
+  font-size: 0.875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.stat-value {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--cpt-navy);
+}
+
+.stat-big {
+  font-size: 3.5rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+/* Prominent reminder banner */
+.reminder-banner {
+  border-left: 6px solid var(--cpt-amber);
+  font-size: 1.1rem;
+  font-weight: 500;
+}
+
+/* Tables inside cards */
+.table thead th {
+  background-color: #e9edf3;
+  color: var(--cpt-navy);
+  white-space: nowrap;
+}
+
+/* Visible validation errors */
+.field-validation-error {
+  display: block;
+  font-size: 0.875rem;
+  margin-top: 0.25rem;
+}
+
+.input-validation-error {
+  border-color: var(--bs-danger);
+}
+
+.validation-summary-errors ul {
+  margin-bottom: 0.5rem;
+  padding-left: 1rem;
+}
+
+.footer {
+  color: #5c6370;
 }

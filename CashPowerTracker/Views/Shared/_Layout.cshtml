@@ -1,3 +1,8 @@
+@{
+    // Highlights the menu item of the current page.
+    string currentController = ViewContext.RouteData.Values["controller"]?.ToString() ?? "";
+    string Active(string controller) => currentController == controller ? "active" : "";
+}
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -9,38 +14,44 @@
 </head>
 <body>
     <header>
-        <nav class="navbar navbar-expand-sm navbar-light bg-white border-bottom box-shadow mb-3">
-            <div class="container-fluid">
-                <a class="navbar-brand" asp-controller="Home" asp-action="Index">Cash Power Tracker</a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse"
-                        aria-expanded="false" aria-label="Toggle navigation">
+        <nav class="navbar navbar-expand-md navbar-dark cpt-navbar mb-4">
+            <div class="container">
+                <a class="navbar-brand d-flex align-items-center" asp-controller="Home" asp-action="Index">
+                    @* Small lightning icon *@
+                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="currentColor" viewBox="0 0 16 16" class="me-2" aria-hidden="true">
+                        <path d="M11.251.068a.5.5 0 0 1 .227.58L9.677 6.5H13a.5.5 0 0 1 .364.843l-8 8.5a.5.5 0 0 1-.842-.49L6.323 9.5H3a.5.5 0 0 1-.364-.843l8-8.5a.5.5 0 0 1 .615-.09z" />
+                    </svg>
+                    Cash Power Tracker
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainMenu"
+                        aria-controls="mainMenu" aria-expanded="false" aria-label="Toggle navigation">
                     <span class="navbar-toggler-icon"></span>
                 </button>
-                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
-                    <ul class="navbar-nav flex-grow-1">
-                        <li class="nav-item"><a class="nav-link text-dark" asp-controller="Home" asp-action="Index">Dashboard</a></li>
+                <div class="collapse navbar-collapse" id="mainMenu">
+                    <ul class="navbar-nav me-auto">
+                        <li class="nav-item"><a class="nav-link @Active("Home")" asp-controller="Home" asp-action="Index">Dashboard</a></li>
                         @if (User.Identity?.IsAuthenticated == true)
                         {
-                            <li class="nav-item"><a class="nav-link text-dark" asp-controller="Purchases" asp-action="Index">Purchases</a></li>
-                            <li class="nav-item"><a class="nav-link text-dark" asp-controller="Readings" asp-action="Index">Meter readings</a></li>
-                            <li class="nav-item"><a class="nav-link text-dark" asp-controller="Summary" asp-action="Index">Monthly summary</a></li>
-                            <li class="nav-item"><a class="nav-link text-dark" asp-controller="Settings" asp-action="Index">Settings</a></li>
+                            <li class="nav-item"><a class="nav-link @Active("Purchases")" asp-controller="Purchases" asp-action="Index">Purchases</a></li>
+                            <li class="nav-item"><a class="nav-link @Active("Readings")" asp-controller="Readings" asp-action="Index">Meter readings</a></li>
+                            <li class="nav-item"><a class="nav-link @Active("Summary")" asp-controller="Summary" asp-action="Index">Monthly summary</a></li>
+                            <li class="nav-item"><a class="nav-link @Active("Settings")" asp-controller="Settings" asp-action="Index">Settings</a></li>
                         }
                     </ul>
-                    <ul class="navbar-nav">
+                    <ul class="navbar-nav align-items-md-center">
                         @if (User.Identity?.IsAuthenticated == true)
                         {
-                            <li class="nav-item"><span class="nav-link">Hello, @User.Identity.Name</span></li>
+                            <li class="nav-item"><span class="nav-link text-white-50">Hello, @User.Identity.Name</span></li>
                             <li class="nav-item">
                                 <form asp-controller="Account" asp-action="Logout" method="post" class="d-inline">
-                                    <button type="submit" class="btn btn-link nav-link text-dark">Sign out</button>
+                                    <button type="submit" class="btn btn-sm btn-outline-light ms-md-2">Sign out</button>
                                 </form>
                             </li>
                         }
                         else
                         {
-                            <li class="nav-item"><a class="nav-link text-dark" asp-controller="Account" asp-action="Login">Sign in</a></li>
-                            <li class="nav-item"><a class="nav-link text-dark" asp-controller="Account" asp-action="Register">Register</a></li>
+                            <li class="nav-item"><a class="nav-link @(currentController == "Account" && ViewContext.RouteData.Values["action"]?.ToString() == "Login" ? "active" : "")" asp-controller="Account" asp-action="Login">Sign in</a></li>
+                            <li class="nav-item"><a class="nav-link @(currentController == "Account" && ViewContext.RouteData.Values["action"]?.ToString() == "Register" ? "active" : "")" asp-controller="Account" asp-action="Register">Register</a></li>
                         }
                     </ul>
                 </div>
@@ -48,26 +59,26 @@
         </nav>
     </header>
     <div class="container">
-        <main role="main" class="pb-3">
+        <main role="main" class="pb-4">
             @* Messages shown after an action (saved, deleted, errors, reminder). *@
             @if (TempData["Success"] != null)
             {
-                <div class="alert alert-success">@TempData["Success"]</div>
+                <div class="alert alert-success shadow-sm">@TempData["Success"]</div>
             }
             @if (TempData["Error"] != null)
             {
-                <div class="alert alert-danger">@TempData["Error"]</div>
+                <div class="alert alert-danger shadow-sm">@TempData["Error"]</div>
             }
             @if (TempData["Reminder"] != null)
             {
-                <div class="alert alert-warning">@TempData["Reminder"]</div>
+                <div class="alert alert-warning reminder-banner shadow-sm">@TempData["Reminder"]</div>
             }
             @RenderBody()
         </main>
     </div>
 
-    <footer class="border-top footer text-muted">
-        <div class="container">&copy; 2026 - Cash Power Tracker</div>
+    <footer class="border-top footer py-3 mt-4">
+        <div class="container small">&copy; 2026 - Cash Power Tracker</div>
     </footer>
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>

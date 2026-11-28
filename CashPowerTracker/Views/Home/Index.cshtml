@@ -2,8 +2,13 @@
 @{
     ViewData["Title"] = "Dashboard";
 }
-<h1>Cash Power Tracker</h1>
-<p class="lead">Prepaid electricity runs out without warning. This app helps people who pay for it at home track their use and know when to buy more.</p>
+@* Small header with the introduction *@
+<div class="card page-header mb-4">
+    <div class="card-body">
+        <h1 class="h3 mb-1">Cash Power Tracker</h1>
+        <p class="mb-0 text-secondary">Prepaid electricity runs out without warning. This app helps people who pay for it at home track their use and know when to buy more.</p>
+    </div>
+</div>
 
 @if (Model.Usage == null)
 {
@@ -14,21 +19,70 @@ else
 {
     @if (Model.Reminder != null)
     {
-        <div class="alert alert-warning">@Model.Reminder</div>
+        <div class="alert alert-warning reminder-banner shadow-sm d-flex align-items-center" role="alert">
+            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" fill="currentColor" viewBox="0 0 16 16" class="me-3 flex-shrink-0" aria-hidden="true">
+                <path d="M8.982 1.566a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767zM8 5c.535 0 .954.462.9.995l-.35 3.507a.552.552 0 0 1-1.1 0L7.1 5.995A.905.905 0 0 1 8 5m.002 6a1 1 0 1 1 0 2 1 1 0 0 1 0-2" />
+            </svg>
+            <div>@Model.Reminder</div>
+        </div>
     }
+
+    <div class="d-flex flex-wrap gap-2 mb-4">
+        <a asp-controller="Purchases" asp-action="Create" class="btn btn-accent">Record purchase</a>
+        <a asp-controller="Readings" asp-action="Create" class="btn btn-primary">Record reading</a>
+    </div>
+
     @if (!Model.Usage.HasEnoughData)
     {
-        <div class="alert alert-info">@Model.Usage.Message</div>
+        <div class="alert alert-info shadow-sm">@Model.Usage.Message</div>
     }
     else
     {
-        <table class="table table-bordered w-auto">
-            <tr><th>Average daily use</th><td class="text-end">@Model.Usage.AverageDailyUse.ToString("N2") kWh</td></tr>
-            <tr><th>Latest units (@Model.Usage.LatestReadingDate.ToString("dd MMM yyyy"))</th><td class="text-end">@Model.Usage.LatestUnits.ToString("N2") kWh</td></tr>
-            <tr><th>Days units will last</th><td class="text-end">@Model.Usage.DaysUnitsLast.ToString("N2")</td></tr>
-            <tr><th>Run-out date</th><td class="text-end">@Model.Usage.RunOutDate.ToString("dd MMM yyyy")</td></tr>
-            <tr><th>Days left</th><td class="text-end">@Model.Usage.DaysLeft</td></tr>
-            <tr><th>Reminder threshold</th><td class="text-end">@Model.ThresholdDays days</td></tr>
-        </table>
+        bool low = Model.Usage.DaysLeft <= Model.ThresholdDays;
+        <div class="row g-3">
+            @* Days left: the largest card, red when at or below the threshold, green otherwise *@
+            <div class="col-lg-4">
+                <div class="card h-100 border-top border-5 @(low ? "border-danger" : "border-success")">
+                    <div class="card-body text-center d-flex flex-column justify-content-center">
+                        <div class="stat-label">Days left</div>
+                        <div class="stat-big my-2 @(low ? "text-danger" : "text-success")">@Model.Usage.DaysLeft</div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-8">
+                <div class="row g-3">
+                    <div class="col-sm-6">
+                        <div class="card h-100"><div class="card-body">
+                            <div class="stat-label">Run-out date</div>
+                            <div class="stat-value">@Model.Usage.RunOutDate.ToString("dd MMM yyyy")</div>
+                        </div></div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="card h-100"><div class="card-body">
+                            <div class="stat-label">Average daily use</div>
+                            <div class="stat-value">@Model.Usage.AverageDailyUse.ToString("N2") kWh</div>
+                        </div></div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="card h-100"><div class="card-body">
+                            <div class="stat-label">Latest units (@Model.Usage.LatestReadingDate.ToString("dd MMM yyyy"))</div>
+                            <div class="stat-value">@Model.Usage.LatestUnits.ToString("N2") kWh</div>
+                        </div></div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="card h-100"><div class="card-body">
+                            <div class="stat-label">Days units will last</div>
+                            <div class="stat-value">@Model.Usage.DaysUnitsLast.ToString("N2")</div>
+                        </div></div>
+                    </div>
+                    <div class="col-12">
+                        <div class="card"><div class="card-body d-flex justify-content-between align-items-center">
+                            <div class="stat-label">Reminder threshold</div>
+                            <div class="stat-value">@Model.ThresholdDays days</div>
+                        </div></div>
+                    </div>
+                </div>
+            </div>
+        </div>
     }
 }
