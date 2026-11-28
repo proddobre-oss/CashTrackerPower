@@ -2,9 +2,12 @@
 @{
     ViewData["Title"] = "Sign in";
 }
-<h2>Sign in</h2>
-<div class="row">
-    <div class="col-md-5">
+<div class="row justify-content-center"><div class="col-md-8 col-lg-5">
+<div class="card"><div class="card-body p-4">
+    <div class="text-center mb-3">
+        <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="#fca311" viewBox="0 0 16 16" aria-hidden="true"><path d="M11.251.068a.5.5 0 0 1 .227.58L9.677 6.5H13a.5.5 0 0 1 .364.843l-8 8.5a.5.5 0 0 1-.842-.49L6.323 9.5H3a.5.5 0 0 1-.364-.843l8-8.5a.5.5 0 0 1 .615-.09z" /></svg>
+        <h2 class="h4 mt-2 mb-0">Sign in</h2>
+    </div>
         <form asp-action="Login" method="post">
             <div asp-validation-summary="ModelOnly" class="text-danger"></div>
             <div class="mb-3">
@@ -17,9 +20,9 @@
                 <input asp-for="Password" class="form-control" />
                 <span asp-validation-for="Password" class="text-danger"></span>
             </div>
-            <button type="submit" class="btn btn-primary">Sign in</button>
-            <a asp-action="Register" class="ms-2">New user? Register</a>
+            <button type="submit" class="btn btn-primary w-100 mb-2">Sign in</button>
+            <a asp-action="Register" class="d-block text-center">New user? Register</a>
         </form>
-    </div>
-</div>
+</div></div>
+</div></div>
 @section Scripts { <partial name="_ValidationScriptsPartial" /> }
