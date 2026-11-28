@@ -10,7 +10,11 @@ CultureInfo.DefaultThreadCurrentUICulture = new CultureInfo("en-US");
 var builder = WebApplication.CreateBuilder(args);
 
 // MVC (controllers + Razor views).
-builder.Services.AddControllersWithViews();
+builder.Services.AddControllersWithViews(options =>
+{
+    // Clear message when a required box (such as a date) is left empty.
+    options.ModelBindingMessageProvider.SetValueMustNotBeNullAccessor(_ => "This field is required.");
+});
 
 // Database: SQL Server Express through Entity Framework Core.
 builder.Services.AddDbContext<AppDbContext>(options =>

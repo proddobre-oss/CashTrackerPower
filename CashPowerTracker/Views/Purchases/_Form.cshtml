@@ -1,0 +1,18 @@
+@model CashPowerTracker.Models.TokenPurchase
+@* Shared form fields for Create and Edit. *@
+<div asp-validation-summary="ModelOnly" class="text-danger"></div>
+<div class="mb-3">
+    <label asp-for="PurchaseDate" class="form-label"></label>
+    <input asp-for="PurchaseDate" class="form-control" max="@DateTime.Today.ToString("yyyy-MM-dd")" />
+    <span asp-validation-for="PurchaseDate" class="text-danger"></span>
+</div>
+<div class="mb-3">
+    <label asp-for="AmountPaid" class="form-label"></label>
+    <input asp-for="AmountPaid" class="form-control" />
+    <span asp-validation-for="AmountPaid" class="text-danger"></span>
+</div>
+<div class="mb-3">
+    <label asp-for="UnitsReceived" class="form-label"></label>
+    <input asp-for="UnitsReceived" class="form-control" />
+    <span asp-validation-for="UnitsReceived" class="text-danger"></span>
+</div>
