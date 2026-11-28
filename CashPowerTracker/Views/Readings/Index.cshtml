@@ -2,30 +2,36 @@
 @{
     ViewData["Title"] = "Meter readings";
 }
-<h2>Meter readings</h2>
-<p><a asp-action="Create" class="btn btn-primary">Add reading</a></p>
-@if (Model.Count == 0)
-{
-    <p>No meter readings yet.</p>
-}
-else
-{
-    <table class="table table-striped table-bordered">
-        <thead>
-            <tr><th>Reading date</th><th class="text-end">Remaining units (kWh)</th><th>Actions</th></tr>
-        </thead>
-        <tbody>
-            @foreach (var r in Model)
-            {
-                <tr>
-                    <td>@r.ReadingDate.ToString("dd MMM yyyy")</td>
-                    <td class="text-end">@r.RemainingUnits?.ToString("N2")</td>
-                    <td>
-                        <a asp-action="Edit" asp-route-id="@r.Id" class="btn btn-sm btn-secondary">Edit</a>
-                        <a asp-action="Delete" asp-route-id="@r.Id" class="btn btn-sm btn-danger">Delete</a>
-                    </td>
-                </tr>
-            }
-        </tbody>
-    </table>
-}
+<div class="card">
+    <div class="card-header bg-white d-flex flex-wrap justify-content-between align-items-center gap-2 py-3">
+        <h2 class="h4 mb-0">Meter readings</h2>
+        <a asp-action="Create" class="btn btn-accent">Add reading</a>
+    </div>
+    @if (Model.Count == 0)
+    {
+        <div class="card-body"><p class="mb-0 text-secondary">No meter readings yet.</p></div>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead>
+                    <tr><th>Reading date</th><th class="text-end">Remaining units (kWh)</th><th class="text-end">Actions</th></tr>
+                </thead>
+                <tbody>
+                    @foreach (var r in Model)
+                    {
+                        <tr>
+                            <td>@r.ReadingDate.ToString("dd MMM yyyy")</td>
+                            <td class="text-end">@r.RemainingUnits?.ToString("N2")</td>
+                            <td class="text-end text-nowrap">
+                                <a asp-action="Edit" asp-route-id="@r.Id" class="btn btn-sm btn-outline-primary">Edit</a>
+                                <a asp-action="Delete" asp-route-id="@r.Id" class="btn btn-sm btn-outline-danger">Delete</a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>

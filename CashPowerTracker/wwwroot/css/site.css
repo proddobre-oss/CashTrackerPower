@@ -136,3 +136,18 @@ body {
 .footer {
   color: #5c6370;
 }
+
+.table > :not(caption) > * > :first-child {
+  padding-left: 1rem;
+}
+
+.table > :not(caption) > * > :last-child {
+  padding-right: 1rem;
+}
+
+/* Let table headings wrap on small phone screens */
+@media (max-width: 576px) {
+  .table thead th {
+    white-space: normal;
+  }
+}
