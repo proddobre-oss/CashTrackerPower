@@ -1,6 +1,7 @@
 using System.Security.Claims;
 using CashPowerTracker.Data;
 using CashPowerTracker.Models;
+using CashPowerTracker.Services;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -45,6 +46,11 @@ namespace CashPowerTracker.Controllers
             _db.MeterReadings.Add(reading);
             await _db.SaveChangesAsync();
             TempData["Success"] = "Meter reading saved.";
+
+            // Show the reminder after each new reading if units are running low.
+            var user = await _db.Users.FindAsync(CurrentUserId);
+            var usage = await UsageCalculator.ForUserAsync(_db, CurrentUserId);
+            TempData["Reminder"] = UsageCalculator.GetReminder(usage, user!.ReminderThresholdDays);
             return RedirectToAction(nameof(Index));
         }
 

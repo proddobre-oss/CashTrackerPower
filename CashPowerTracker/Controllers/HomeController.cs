@@ -1,15 +1,38 @@
 using System.Diagnostics;
+using System.Security.Claims;
+using CashPowerTracker.Data;
 using CashPowerTracker.Models;
+using CashPowerTracker.Models.ViewModels;
+using CashPowerTracker.Services;
 using Microsoft.AspNetCore.Mvc;
 
 namespace CashPowerTracker.Controllers
 {
     public class HomeController : Controller
     {
-        // GET: / (Home/Dashboard)
-        public IActionResult Index()
+        private readonly AppDbContext _db;
+
+        public HomeController(AppDbContext db)
         {
-            return View();
+            _db = db;
+        }
+
+        // GET: / (Home/Dashboard). Signed-in users also see their prediction and reminder.
+        public async Task<IActionResult> Index()
+        {
+            var model = new DashboardViewModel();
+            if (User.Identity?.IsAuthenticated == true)
+            {
+                int userId = int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
+                var user = await _db.Users.FindAsync(userId);
+                if (user != null)
+                {
+                    model.ThresholdDays = user.ReminderThresholdDays;
+                    model.Usage = await UsageCalculator.ForUserAsync(_db, userId);
+                    model.Reminder = UsageCalculator.GetReminder(model.Usage, user.ReminderThresholdDays);
+                }
+            }
+            return View(model);
         }
 
         // Friendly page for errors such as 404 Not Found.

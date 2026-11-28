@@ -1,5 +1,34 @@
+@model CashPowerTracker.Models.ViewModels.DashboardViewModel
 @{
     ViewData["Title"] = "Dashboard";
 }
 <h1>Cash Power Tracker</h1>
-<p>Prepaid electricity runs out without warning. This app helps people who pay for it at home track their use and know when to buy more.</p>
+<p class="lead">Prepaid electricity runs out without warning. This app helps people who pay for it at home track their use and know when to buy more.</p>
+
+@if (Model.Usage == null)
+{
+    <p><a asp-controller="Account" asp-action="Login" class="btn btn-primary">Sign in</a>
+       <a asp-controller="Account" asp-action="Register" class="btn btn-outline-primary">Register</a></p>
+}
+else
+{
+    @if (Model.Reminder != null)
+    {
+        <div class="alert alert-warning">@Model.Reminder</div>
+    }
+    @if (!Model.Usage.HasEnoughData)
+    {
+        <div class="alert alert-info">@Model.Usage.Message</div>
+    }
+    else
+    {
+        <table class="table table-bordered w-auto">
+            <tr><th>Average daily use</th><td class="text-end">@Model.Usage.AverageDailyUse.ToString("N2") kWh</td></tr>
+            <tr><th>Latest units (@Model.Usage.LatestReadingDate.ToString("dd MMM yyyy"))</th><td class="text-end">@Model.Usage.LatestUnits.ToString("N2") kWh</td></tr>
+            <tr><th>Days units will last</th><td class="text-end">@Model.Usage.DaysUnitsLast.ToString("N2")</td></tr>
+            <tr><th>Run-out date</th><td class="text-end">@Model.Usage.RunOutDate.ToString("dd MMM yyyy")</td></tr>
+            <tr><th>Days left</th><td class="text-end">@Model.Usage.DaysLeft</td></tr>
+            <tr><th>Reminder threshold</th><td class="text-end">@Model.ThresholdDays days</td></tr>
+        </table>
+    }
+}
