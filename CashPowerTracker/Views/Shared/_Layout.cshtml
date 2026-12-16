@@ -70,11 +70,12 @@
             @* Messages shown after an action (saved, deleted, errors, reminder). *@
             @if (TempData["Success"] != null)
             {
-                <div class="alert alert-success shadow-sm">@TempData["Success"]</div>
+                @* Success messages close by themselves after a few seconds (see site.js) *@
+                <div class="alert alert-success alert-dismissible fade show shadow-sm auto-hide" role="status">@TempData["Success"]<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button></div>
             }
             @if (TempData["Error"] != null)
             {
-                <div class="alert alert-danger shadow-sm">@TempData["Error"]</div>
+                <div class="alert alert-danger alert-dismissible fade show shadow-sm" role="alert">@TempData["Error"]<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button></div>
             }
             @if (TempData["Reminder"] != null)
             {

@@ -12,7 +12,7 @@
     <dt class="col-sm-5">Units received (kWh)</dt><dd class="col-sm-7">@Model.UnitsReceived?.ToString("N2")</dd>
 </dl>
 <form asp-action="Delete" asp-route-id="@Model.Id" method="post">
-    <button type="submit" class="btn btn-danger">Yes, delete</button>
+    <button type="submit" class="btn btn-danger" data-loading-text="Deleting…">Yes, delete</button>
     <a asp-action="Index" class="btn btn-link">Cancel</a>
 </form>
 </div></div>
