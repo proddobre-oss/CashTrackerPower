@@ -1,5 +1,27 @@
 @{
-    ViewData["Title"] = "Not found";
+    int code = ViewData["Code"] as int? ?? 0;
+    // Title and message for the most common error codes.
+    (string Title, string Text) info = code switch
+    {
+        404 => ("Page not found", "The page or record you asked for was not found. It may have been deleted or the address may be wrong."),
+        429 => ("Too many attempts", "You tried too many times in a short time. Please wait a minute, then try again."),
+        403 => ("Not allowed", "You do not have permission to open this page."),
+        _ => ("Something went wrong", "Sorry, something went wrong. Please try again.")
+    };
+    ViewData["Title"] = info.Title;
 }
-<h2>Sorry, something went wrong (code @ViewData["Code"]).</h2>
-<p>The page or record you asked for was not found. <a asp-controller="Home" asp-action="Index">Go to the dashboard</a>.</p>
+<div class="row justify-content-center"><div class="col-md-8 col-lg-6">
+<div class="card"><div class="card-body empty-state text-center">
+    <div class="empty-state-icon mx-auto mb-3 fw-bold fs-5">@code</div>
+    <h2 class="h4">@info.Title</h2>
+    <p class="text-secondary mb-3">@info.Text</p>
+    @if (code == 429)
+    {
+        <a asp-controller="Account" asp-action="Login" class="btn btn-primary">Back to sign in</a>
+    }
+    else
+    {
+        <a asp-controller="Home" asp-action="Index" class="btn btn-primary">Go to the home page</a>
+    }
+</div></div>
+</div></div>

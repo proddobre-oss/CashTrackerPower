@@ -6,6 +6,7 @@ using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.RateLimiting;
 using Microsoft.EntityFrameworkCore;
 
 namespace CashPowerTracker.Controllers
@@ -24,8 +25,8 @@ namespace CashPowerTracker.Controllers
         // GET: /Account/Register
         public IActionResult Register() => View();
 
-        // POST: /Account/Register
-        [HttpPost, ValidateAntiForgeryToken]
+        // POST: /Account/Register (limited to 5 attempts per minute)
+        [HttpPost, ValidateAntiForgeryToken, EnableRateLimiting("login")]
         public async Task<IActionResult> Register(RegisterViewModel model)
         {
             string email = model.Email?.Trim().ToLower() ?? "";
@@ -48,8 +49,8 @@ namespace CashPowerTracker.Controllers
         // GET: /Account/Login
         public IActionResult Login() => View();
 
-        // POST: /Account/Login
-        [HttpPost, ValidateAntiForgeryToken]
+        // POST: /Account/Login (limited to 5 attempts per minute)
+        [HttpPost, ValidateAntiForgeryToken, EnableRateLimiting("login")]
         public async Task<IActionResult> Login(LoginViewModel model)
         {
             if (!ModelState.IsValid) return View(model);
