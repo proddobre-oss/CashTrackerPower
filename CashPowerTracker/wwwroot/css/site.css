@@ -369,3 +369,25 @@ html {
 .faq-accordion .accordion-button:focus {
   box-shadow: 0 0 0 0.25rem rgba(252, 163, 17, 0.4);
 }
+
+/* Empty states: friendly message with an icon when a list has no records yet */
+.empty-state {
+  padding: 3rem 1.5rem;
+}
+
+.empty-state p {
+  max-width: 28rem;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.empty-state-icon {
+  width: 4.5rem;
+  height: 4.5rem;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(252, 163, 17, 0.15);
+  color: var(--cpt-navy);
+}
