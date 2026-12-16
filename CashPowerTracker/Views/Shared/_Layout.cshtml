@@ -14,7 +14,7 @@
 </head>
 <body>
     <header>
-        <nav class="navbar navbar-expand-md navbar-dark cpt-navbar mb-4">
+        <nav class="navbar navbar-expand-md navbar-dark cpt-navbar sticky-top mb-4">
             <div class="container">
                 <a class="navbar-brand d-flex align-items-center" asp-controller="Home" asp-action="Index">
                     @* Small lightning icon *@
@@ -29,13 +29,20 @@
                 </button>
                 <div class="collapse navbar-collapse" id="mainMenu">
                     <ul class="navbar-nav me-auto">
-                        <li class="nav-item"><a class="nav-link @Active("Home")" asp-controller="Home" asp-action="Index">Dashboard</a></li>
                         @if (User.Identity?.IsAuthenticated == true)
                         {
+                            <li class="nav-item"><a class="nav-link @Active("Home")" asp-controller="Home" asp-action="Index">Dashboard</a></li>
                             <li class="nav-item"><a class="nav-link @Active("Purchases")" asp-controller="Purchases" asp-action="Index">Purchases</a></li>
                             <li class="nav-item"><a class="nav-link @Active("Readings")" asp-controller="Readings" asp-action="Index">Meter readings</a></li>
                             <li class="nav-item"><a class="nav-link @Active("Summary")" asp-controller="Summary" asp-action="Index">Monthly summary</a></li>
                             <li class="nav-item"><a class="nav-link @Active("Settings")" asp-controller="Settings" asp-action="Index">Settings</a></li>
+                        }
+                        else
+                        {
+                            @* Visitors: links that jump to sections of the home page *@
+                            <li class="nav-item"><a class="nav-link nav-section-link" asp-controller="Home" asp-action="Index" asp-fragment="how-it-works">How it works</a></li>
+                            <li class="nav-item"><a class="nav-link nav-section-link" asp-controller="Home" asp-action="Index" asp-fragment="features">Features</a></li>
+                            <li class="nav-item"><a class="nav-link nav-section-link" asp-controller="Home" asp-action="Index" asp-fragment="faq">FAQ</a></li>
                         }
                     </ul>
                     <ul class="navbar-nav align-items-md-center">

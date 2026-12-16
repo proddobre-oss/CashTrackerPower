@@ -7,7 +7,7 @@
     @* ===== PUBLIC LANDING PAGE: shown only to visitors who are not signed in ===== *@
 
     @* 1. Hero: project name, headline, short introduction and the two main buttons *@
-    <section class="landing-hero rounded-4 mb-4">
+    <section id="top" class="landing-hero rounded-4 mb-4">
         <div class="row align-items-center g-4">
             <div class="col-lg-7">
                 <p class="landing-brand mb-2">
@@ -22,6 +22,8 @@
                     <a asp-controller="Account" asp-action="Register" class="btn btn-accent btn-lg">Create free account</a>
                     <a asp-controller="Account" asp-action="Login" class="btn btn-outline-light btn-lg">Sign in</a>
                 </div>
+                @* Jumps down to the "How it works" section on the same page *@
+                <a href="#how-it-works" class="landing-more d-inline-block mt-3">See how it works &darr;</a>
             </div>
             @* Big lightning icon, hidden on small phones to save space *@
             <div class="col-lg-5 d-none d-lg-flex justify-content-center">
@@ -33,7 +35,7 @@
     </section>
 
     @* 2. The problem: why people lose track of their units and money *@
-    <section class="card page-header mb-5">
+    <section id="problem" class="card page-header mb-5">
         <div class="card-body">
             <h2 class="h5 mb-2">The problem</h2>
             <p class="mb-0 text-secondary">With prepaid electricity it is easy to forget how many units are left and how much money you have spent on tokens. Often the power simply goes off at a bad time, with no warning that it was about to run out.</p>
@@ -41,7 +43,7 @@
     </section>
 
     @* 3. How it works: three simple steps, each with a small inline SVG icon *@
-    <section class="mb-5">
+    <section id="how-it-works" class="landing-section mb-5">
         <h2 class="landing-section-title text-center mb-4">How it works</h2>
         <div class="row g-3">
             @* Step 1: record the tokens you buy (receipt icon) *@
@@ -87,7 +89,7 @@
     </section>
 
     @* 4. What you get: six small cards listing the main features *@
-    <section class="mb-5">
+    <section id="features" class="landing-section mb-5">
         <h2 class="landing-section-title text-center mb-4">What you get</h2>
         <div class="row g-3">
             <div class="col-sm-6 col-lg-4">
@@ -129,7 +131,37 @@
         </div>
     </section>
 
-    @* 5. Final call to action: the same two buttons again *@
+    @* 5. Frequently asked questions: click a question to open its answer (Bootstrap accordion) *@
+    <section id="faq" class="landing-section mb-5">
+        <h2 class="landing-section-title text-center mb-4">Frequently asked questions</h2>
+        <div class="accordion faq-accordion mx-auto" id="faqList">
+            @{
+                var faqs = new[]
+                {
+                    ("Is Cash Power Tracker free?", "Yes. Create an account with your name, email and a password and start tracking straight away."),
+                    ("How are my days left worked out?", "The app adds up the units you used between your meter readings, divides by the number of days to get your daily average, then divides the units left on your meter by that average."),
+                    ("Why do I need two meter readings?", "One reading only shows what is left today. With two readings a few days apart the app can see how fast you use units and predict when they will run out."),
+                    ("When will I get a reminder?", "When the days left reach the number you choose in Settings (3 days by default), a reminder shows on your dashboard."),
+                    ("Is my information safe?", "Each account only sees its own records. Passwords are never stored as plain text, only as a secure hash."),
+                    ("Can I use it on my phone?", "Yes. Every page is designed to work on phone screens as well as laptops.")
+                };
+            }
+            @for (int i = 0; i < faqs.Length; i++)
+            {
+                <div class="accordion-item">
+                    <h3 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq@(i)"
+                                aria-expanded="false" aria-controls="faq@(i)">@faqs[i].Item1</button>
+                    </h3>
+                    <div id="faq@(i)" class="accordion-collapse collapse" data-bs-parent="#faqList">
+                        <div class="accordion-body text-secondary">@faqs[i].Item2</div>
+                    </div>
+                </div>
+            }
+        </div>
+    </section>
+
+    @* 6. Final call to action: the same two buttons again *@
     <section class="landing-cta rounded-4 text-center">
         <h2 class="h4 mb-2">Start tracking your electricity today</h2>
         <p class="mb-4">It is free and takes less than a minute to sign up.</p>

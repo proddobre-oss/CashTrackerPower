@@ -331,3 +331,41 @@ body {
   background-color: var(--bs-success);
   color: #fff;
 }
+
+/* Landing page: smooth scrolling to sections, leaving room for the sticky navbar */
+html {
+  scroll-behavior: smooth;
+}
+
+#top,
+#problem,
+.landing-section {
+  scroll-margin-top: 5rem;
+}
+
+.landing-more {
+  color: var(--cpt-amber);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.landing-more:hover {
+  color: #fff;
+}
+
+.faq-accordion {
+  max-width: 48rem;
+}
+
+.faq-accordion .accordion-item {
+  border-color: #e3e8ef;
+}
+
+.faq-accordion .accordion-button:not(.collapsed) {
+  background-color: rgba(252, 163, 17, 0.12);
+  color: var(--cpt-navy);
+}
+
+.faq-accordion .accordion-button:focus {
+  box-shadow: 0 0 0 0.25rem rgba(252, 163, 17, 0.4);
+}
