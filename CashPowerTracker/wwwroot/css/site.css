@@ -418,3 +418,32 @@ html {
   border-color: var(--cpt-navy);
   color: #fff;
 }
+
+/* Footer links (About, Privacy, FAQ) */
+.footer-links a {
+  color: inherit;
+  text-decoration: none;
+  margin-left: 1rem;
+}
+
+.footer-links a:first-child {
+  margin-left: 0;
+}
+
+.footer-links a:hover {
+  color: var(--cpt-navy);
+  text-decoration: underline;
+}
+
+/* About and Privacy pages */
+.info-list li {
+  margin-bottom: 0.4rem;
+}
+
+.calc-list dt {
+  color: var(--cpt-navy);
+}
+
+.calc-list dd {
+  color: #5c6370;
+}

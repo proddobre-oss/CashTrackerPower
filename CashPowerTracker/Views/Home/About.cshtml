@@ -1,0 +1,55 @@
+@{
+    ViewData["Title"] = "About & help";
+}
+<div class="row justify-content-center"><div class="col-lg-9">
+    @* Introduction *@
+    <div class="card page-header mb-4"><div class="card-body">
+        <h1 class="h3 mb-2">About Cash Power Tracker</h1>
+        <p class="mb-0 text-secondary">Cash Power Tracker helps households that pay for electricity in advance (cash power) keep track of the tokens they buy and the units left on the meter, so they know how many days the units will last and when to buy more.</p>
+    </div></div>
+
+    @* Quick start steps *@
+    <div class="card mb-4"><div class="card-body p-4">
+        <h2 class="h5 mb-3">Getting started</h2>
+        <ol class="mb-0 info-list">
+            <li><strong>Create an account</strong> with your name, email and a password.</li>
+            <li><strong>Record each token you buy</strong> on the Purchases page: the date, the money paid and the units (kWh) received.</li>
+            <li><strong>Record your meter reading</strong> on the Meter readings page: the units your meter shows are left.</li>
+            <li><strong>Add another reading a few days later.</strong> With two or more readings the dashboard shows your daily use, days left and run-out date.</li>
+            <li><strong>Choose your reminder</strong> in Settings: you are warned on the dashboard when that many days (or fewer) are left.</li>
+        </ol>
+    </div></div>
+
+    @* How the numbers are calculated *@
+    <div class="card mb-4"><div class="card-body p-4">
+        <h2 class="h5 mb-3">How the numbers are worked out</h2>
+        <dl class="row mb-0 calc-list">
+            <dt class="col-md-4">Units used</dt>
+            <dd class="col-md-8">Between two readings: earlier reading + units bought in between &minus; later reading.</dd>
+            <dt class="col-md-4">Average daily use</dt>
+            <dd class="col-md-8">All units used &divide; the number of days between your first and latest reading.</dd>
+            <dt class="col-md-4">Days units will last</dt>
+            <dd class="col-md-8">Units on your latest reading &divide; average daily use.</dd>
+            <dt class="col-md-4">Run-out date</dt>
+            <dd class="col-md-8">Latest reading date + days units will last.</dd>
+            <dt class="col-md-4">Days left</dt>
+            <dd class="col-md-8">Run-out date &minus; today.</dd>
+            <dt class="col-md-4">Price per kWh</dt>
+            <dd class="col-md-8">Money spent &divide; units bought.</dd>
+            <dt class="col-md-4">Monthly summary</dt>
+            <dd class="col-md-8">Money and units bought by purchase date. Units used between two readings count in the month of the later reading.</dd>
+        </dl>
+    </div></div>
+
+    @* Tips *@
+    <div class="card"><div class="card-body p-4">
+        <h2 class="h5 mb-3">Tips for accurate predictions</h2>
+        <ul class="mb-3 info-list">
+            <li>Take readings at about the same time of day.</li>
+            <li>Record a reading right after you load a new token.</li>
+            <li>Only one reading can be saved per day; edit it if you made a mistake.</li>
+            <li>Download your monthly summary as a CSV file from the Monthly summary page to open it in Excel.</li>
+        </ul>
+        <p class="mb-0 small text-secondary">See also the <a asp-action="Privacy">privacy page</a> for how your information is kept safe.</p>
+    </div></div>
+</div></div>

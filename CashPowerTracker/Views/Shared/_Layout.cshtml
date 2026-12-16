@@ -1,7 +1,9 @@
 @{
     // Highlights the menu item of the current page.
     string currentController = ViewContext.RouteData.Values["controller"]?.ToString() ?? "";
-    string Active(string controller) => currentController == controller ? "active" : "";
+    string currentAction = ViewContext.RouteData.Values["action"]?.ToString() ?? "";
+    string Active(string controller) =>
+        currentController == controller && (controller != "Home" || currentAction == "Index") ? "active" : "";
 }
 <!DOCTYPE html>
 <html lang="en">
@@ -9,6 +11,10 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>@ViewData["Title"] - Cash Power Tracker</title>
+    <meta name="description" content="Cash Power Tracker helps you track prepaid electricity tokens and meter readings, see how many days your units will last and get a reminder before they run out." />
+    <meta name="theme-color" content="#14213d" />
+    <link rel="icon" href="~/favicon.svg" type="image/svg+xml" />
+    <link rel="alternate icon" href="~/favicon.ico" />
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
 </head>
@@ -86,7 +92,18 @@
     </div>
 
     <footer class="border-top footer py-3 mt-4">
-        <div class="container small">&copy; 2026 - Cash Power Tracker</div>
+        <div class="container small d-flex flex-wrap justify-content-between gap-2">
+            <div>&copy; 2026 - Cash Power Tracker</div>
+            @* Footer links to the information pages *@
+            <nav aria-label="Footer" class="footer-links">
+                <a asp-controller="Home" asp-action="About">About &amp; help</a>
+                <a asp-controller="Home" asp-action="Privacy">Privacy</a>
+                @if (User.Identity?.IsAuthenticated != true)
+                {
+                    <a asp-controller="Home" asp-action="Index" asp-fragment="faq">FAQ</a>
+                }
+            </nav>
+        </div>
     </footer>
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>

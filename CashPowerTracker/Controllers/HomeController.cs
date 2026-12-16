@@ -73,6 +73,12 @@ namespace CashPowerTracker.Controllers
             return View(model);
         }
 
+        // GET: /Home/About: what the app does and how the numbers are worked out.
+        public IActionResult About() => View();
+
+        // GET: /Home/Privacy: what information is saved and how it is protected.
+        public IActionResult Privacy() => View();
+
         // Friendly page for errors such as 404 Not Found.
         [Route("Home/StatusCode/{code:int}")]
         public IActionResult StatusCodePage(int code)
