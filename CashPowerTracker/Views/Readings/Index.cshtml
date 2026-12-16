@@ -13,7 +13,8 @@
     }
     else
     {
-        <div class="table-responsive">
+        @* Laptops and tablets: table *@
+        <div class="table-responsive d-none d-md-block">
             <table class="table table-hover align-middle mb-0">
                 <thead>
                     <tr><th>Reading date</th><th class="text-end">Remaining units (kWh)</th><th class="text-end">Actions</th></tr>
@@ -33,5 +34,21 @@
                 </tbody>
             </table>
         </div>
+        @* Phones: one card per reading, easier to read than a wide table *@
+        <ul class="list-group list-group-flush record-list d-md-none">
+            @foreach (var r in Model)
+            {
+                <li class="list-group-item py-3 d-flex justify-content-between align-items-center">
+                    <div>
+                        <div class="fw-semibold">@r.ReadingDate.ToString("dd MMM yyyy")</div>
+                        <div class="record-amount">@r.RemainingUnits?.ToString("N2") kWh left</div>
+                    </div>
+                    <div class="text-nowrap">
+                        <a asp-action="Edit" asp-route-id="@r.Id" class="btn btn-sm btn-outline-primary">Edit</a>
+                        <a asp-action="Delete" asp-route-id="@r.Id" class="btn btn-sm btn-outline-danger">Delete</a>
+                    </div>
+                </li>
+            }
+        </ul>
     }
 </div>

@@ -293,3 +293,18 @@ body {
     font-size: 0.65rem;
   }
 }
+
+/* Purchases and readings shown as cards on phones */
+.record-list .list-group-item {
+  border-color: #e9edf3;
+}
+
+.record-list .list-group-item:last-child {
+  border-bottom-left-radius: 0.75rem;
+  border-bottom-right-radius: 0.75rem;
+}
+
+.record-amount {
+  font-weight: 600;
+  color: var(--cpt-navy);
+}
