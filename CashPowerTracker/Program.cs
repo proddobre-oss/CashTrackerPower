@@ -1,5 +1,6 @@
 using System.Globalization;
 using CashPowerTracker.Data;
+using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.EntityFrameworkCore;
 
@@ -20,12 +21,26 @@ builder.Services.AddControllersWithViews(options =>
 builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
 
+// Time the app started. Sign-ins from before this time are no longer accepted.
+DateTimeOffset appStartedAt = DateTimeOffset.UtcNow;
+
 // Sign-in with a cookie.
 builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
     .AddCookie(options =>
     {
         options.LoginPath = "/Account/Login";
         options.AccessDeniedPath = "/Account/Login";
+
+        // Sign the user out when the app was restarted after they signed in,
+        // so reopening the app always starts on the public home page.
+        options.Events.OnValidatePrincipal = async context =>
+        {
+            if (context.Properties.IssuedUtc == null || context.Properties.IssuedUtc < appStartedAt)
+            {
+                context.RejectPrincipal();
+                await context.HttpContext.SignOutAsync(CookieAuthenticationDefaults.AuthenticationScheme);
+            }
+        };
     });
 
 var app = builder.Build();
