@@ -391,3 +391,8 @@ html {
   background-color: rgba(252, 163, 17, 0.15);
   color: var(--cpt-navy);
 }
+
+/* Dashboard spending cards: thin amber line on the left */
+.spend-card {
+  border-left: 4px solid var(--cpt-amber);
+}

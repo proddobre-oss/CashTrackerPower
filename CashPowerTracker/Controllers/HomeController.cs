@@ -42,6 +42,32 @@ namespace CashPowerTracker.Controllers
 
                     model.PurchaseCount = await _db.TokenPurchases.CountAsync(p => p.UserId == userId);
                     model.ReadingCount = await _db.MeterReadings.CountAsync(r => r.UserId == userId);
+
+                    // Spending card: this month compared with last month.
+                    var thisMonth = new DateTime(DateTime.Today.Year, DateTime.Today.Month, 1);
+                    var lastMonth = thisMonth.AddMonths(-1);
+                    var recentPurchases = await _db.TokenPurchases
+                        .Where(p => p.UserId == userId && p.PurchaseDate >= lastMonth)
+                        .ToListAsync();
+                    var thisMonthPurchases = recentPurchases.Where(p => p.PurchaseDate >= thisMonth).ToList();
+                    model.SpentThisMonth = thisMonthPurchases.Sum(p => p.AmountPaid ?? 0);
+                    model.UnitsBoughtThisMonth = thisMonthPurchases.Sum(p => p.UnitsReceived ?? 0);
+                    model.SpentLastMonth = recentPurchases.Where(p => p.PurchaseDate < thisMonth).Sum(p => p.AmountPaid ?? 0);
+                    if (model.UnitsBoughtThisMonth > 0)
+                    {
+                        model.PricePerUnit = model.SpentThisMonth / model.UnitsBoughtThisMonth;
+                    }
+                    else
+                    {
+                        var lastPurchase = await _db.TokenPurchases
+                            .Where(p => p.UserId == userId && p.UnitsReceived > 0)
+                            .OrderByDescending(p => p.PurchaseDate)
+                            .FirstOrDefaultAsync();
+                        if (lastPurchase != null)
+                        {
+                            model.PricePerUnit = lastPurchase.AmountPaid / lastPurchase.UnitsReceived;
+                        }
+                    }
                 }
             }
             return View(model);

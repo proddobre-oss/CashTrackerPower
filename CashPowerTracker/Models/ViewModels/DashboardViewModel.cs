@@ -15,5 +15,13 @@ namespace CashPowerTracker.Models.ViewModels
         // How many records the user has, used by the "Get started" checklist.
         public int PurchaseCount { get; set; }
         public int ReadingCount { get; set; }
+
+        // Spending card: money and units for this month and last month.
+        public decimal SpentThisMonth { get; set; }
+        public decimal SpentLastMonth { get; set; }
+        public decimal UnitsBoughtThisMonth { get; set; }
+
+        // Average price per kWh this month, or of the latest purchase when none this month.
+        public decimal? PricePerUnit { get; set; }
     }
 }

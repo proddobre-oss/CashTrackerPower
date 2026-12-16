@@ -310,6 +310,50 @@ else
             </div>
         </div>
     }
+    @* Spending: money spent this month compared with last month, and the price per kWh *@
+    @if (Model.PurchaseCount > 0)
+    {
+        decimal change = Model.SpentThisMonth - Model.SpentLastMonth;
+        <div class="row g-3 mt-1">
+            <div class="col-md-4">
+                <div class="card h-100 spend-card"><div class="card-body">
+                    <div class="stat-label">Spent this month</div>
+                    <div class="stat-value">RWF @Model.SpentThisMonth.ToString("N0")</div>
+                    <div class="small mt-1 @(change > 0 ? "text-danger" : "text-success")">
+                        @if (Model.SpentLastMonth == 0 && Model.SpentThisMonth == 0)
+                        {
+                            <span class="text-secondary">No purchases this month or last month</span>
+                        }
+                        else if (change == 0)
+                        {
+                            <span class="text-secondary">Same as last month</span>
+                        }
+                        else
+                        {
+                            <span>@(change > 0 ? "▲" : "▼") RWF @Math.Abs(change).ToString("N0") @(change > 0 ? "more" : "less") than last month</span>
+                        }
+                    </div>
+                </div></div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100 spend-card"><div class="card-body">
+                    <div class="stat-label">Units bought this month</div>
+                    <div class="stat-value">@Model.UnitsBoughtThisMonth.ToString("N2") kWh</div>
+                    <div class="small text-secondary mt-1">Last month: RWF @Model.SpentLastMonth.ToString("N0") spent</div>
+                </div></div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100 spend-card"><div class="card-body">
+                    <div class="stat-label">Price per kWh</div>
+                    <div class="stat-value">@(Model.PricePerUnit.HasValue ? "RWF " + Model.PricePerUnit.Value.ToString("N2") : "-")</div>
+                    <div class="small text-secondary mt-1">
+                        @(Model.UnitsBoughtThisMonth > 0 ? "Average of this month's purchases" : "From your latest purchase")
+                        &middot; <a asp-controller="Summary" asp-action="Index">Monthly summary</a>
+                    </div>
+                </div></div>
+            </div>
+        </div>
+    }
     @* Chart: units left on the meter at each of the last readings (simple CSS bars, no library) *@
     @if (Model.RecentReadings.Count >= 2)
     {
