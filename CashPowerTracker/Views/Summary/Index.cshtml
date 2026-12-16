@@ -23,7 +23,13 @@
     </div>
 </div>
 
-<h4 class="mb-3">@CultureInfo.CurrentCulture.DateTimeFormat.GetMonthName(Model.Month) @Model.Year</h4>
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+    <h4 class="mb-0">@CultureInfo.CurrentCulture.DateTimeFormat.GetMonthName(Model.Month) @Model.Year</h4>
+    @* Download this month's summary as a CSV file that opens in Excel *@
+    <a asp-action="Export" asp-route-month="@Model.Month" asp-route-year="@Model.Year" class="btn btn-outline-primary btn-sm">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true" class="me-1"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Download CSV
+    </a>
+</div>
 @if (Model.MoneySpent == 0 && Model.UnitsBought == 0 && Model.UnitsUsed == 0)
 {
     @* Empty state: nothing recorded in the chosen month *@

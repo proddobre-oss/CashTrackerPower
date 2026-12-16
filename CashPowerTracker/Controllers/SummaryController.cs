@@ -1,5 +1,8 @@
+using System.Globalization;
 using System.Security.Claims;
+using System.Text;
 using CashPowerTracker.Data;
+using CashPowerTracker.Models;
 using CashPowerTracker.Models.ViewModels;
 using CashPowerTracker.Services;
 using Microsoft.AspNetCore.Authorization;
@@ -24,15 +27,59 @@ namespace CashPowerTracker.Controllers
         // GET: /Summary?month=11&year=2026 (current month when empty)
         public async Task<IActionResult> Index(int? month, int? year)
         {
+            var (m, y) = CheckMonth(month, year, showError: true);
+            var (model, _) = await BuildSummary(m, y);
+            return View(model);
+        }
+
+        // GET: /Summary/Export?month=11&year=2026: downloads the summary as a CSV file for Excel.
+        public async Task<IActionResult> Export(int? month, int? year)
+        {
+            var (m, y) = CheckMonth(month, year, showError: false);
+            var (model, monthPurchases) = await BuildSummary(m, y);
+            var inv = CultureInfo.InvariantCulture;
+            string monthName = new DateTime(y, m, 1).ToString("MMMM yyyy", inv);
+
+            var csv = new StringBuilder();
+            csv.AppendLine("Cash Power Tracker - Monthly summary");
+            csv.AppendLine($"Month,{monthName}");
+            csv.AppendLine($"Money spent (RWF),{model.MoneySpent.ToString("0.00", inv)}");
+            csv.AppendLine($"Units bought (kWh),{model.UnitsBought.ToString("0.00", inv)}");
+            csv.AppendLine($"Units used (kWh),{model.UnitsUsed.ToString("0.00", inv)}");
+            csv.AppendLine($"Average price per unit (RWF/kWh),{(model.PricePerUnit.HasValue ? model.PricePerUnit.Value.ToString("0.00", inv) : "")}");
+            csv.AppendLine();
+            csv.AppendLine("Purchases this month");
+            csv.AppendLine("Purchase date,Amount paid (RWF),Units received (kWh)");
+            foreach (var p in monthPurchases.OrderBy(p => p.PurchaseDate))
+            {
+                csv.AppendLine($"{p.PurchaseDate.ToString("yyyy-MM-dd", inv)},{(p.AmountPaid ?? 0).ToString("0.00", inv)},{(p.UnitsReceived ?? 0).ToString("0.00", inv)}");
+            }
+
+            // The UTF-8 byte order mark helps Excel open the file correctly.
+            var bytes = Encoding.UTF8.GetPreamble().Concat(Encoding.UTF8.GetBytes(csv.ToString())).ToArray();
+            return File(bytes, "text/csv", $"cash-power-summary-{y}-{m:00}.csv");
+        }
+
+        // Keeps month and year in range; falls back to the current month.
+        private (int Month, int Year) CheckMonth(int? month, int? year, bool showError)
+        {
             int m = month ?? DateTime.Today.Month;
             int y = year ?? DateTime.Today.Year;
             if (m < 1 || m > 12 || y < 2000 || y > DateTime.Today.Year)
             {
-                TempData["Error"] = "Choose a month from 1 to 12 and a year from 2000 to this year.";
+                if (showError)
+                {
+                    TempData["Error"] = "Choose a month from 1 to 12 and a year from 2000 to this year.";
+                }
                 m = DateTime.Today.Month;
                 y = DateTime.Today.Year;
             }
+            return (m, y);
+        }
 
+        // Works out the summary of one month for the signed-in user.
+        private async Task<(MonthlySummaryViewModel Model, List<TokenPurchase> MonthPurchases)> BuildSummary(int m, int y)
+        {
             // Always read fresh data, so results include any edit or delete.
             var purchases = await _db.TokenPurchases.Where(p => p.UserId == CurrentUserId).ToListAsync();
             var readings = await _db.MeterReadings.Where(r => r.UserId == CurrentUserId).ToListAsync();
@@ -53,7 +100,7 @@ namespace CashPowerTracker.Controllers
             {
                 model.PricePerUnit = model.MoneySpent / model.UnitsBought;
             }
-            return View(model);
+            return (model, monthPurchases);
         }
     }
 }
