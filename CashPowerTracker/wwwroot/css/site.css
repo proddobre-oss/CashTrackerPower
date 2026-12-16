@@ -396,3 +396,25 @@ html {
 .spend-card {
   border-left: 4px solid var(--cpt-amber);
 }
+
+/* Sortable column titles in tables */
+.sort-link {
+  color: inherit;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.sort-link:hover {
+  color: var(--cpt-navy-light);
+  text-decoration: underline;
+}
+
+.pagination .page-link {
+  color: var(--cpt-navy);
+}
+
+.pagination .page-item.active .page-link {
+  background-color: var(--cpt-navy);
+  border-color: var(--cpt-navy);
+  color: #fff;
+}

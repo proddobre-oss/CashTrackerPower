@@ -1,6 +1,7 @@
 using System.Security.Claims;
 using CashPowerTracker.Data;
 using CashPowerTracker.Models;
+using CashPowerTracker.Models.ViewModels;
 using CashPowerTracker.Services;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -22,13 +23,26 @@ namespace CashPowerTracker.Controllers
         // Id of the signed-in user (saved in the sign-in cookie).
         private int CurrentUserId => int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
 
-        // GET: /Readings
-        public async Task<IActionResult> Index()
+        // GET: /Readings?sort=units_desc&page=2 (newest first, 10 per page by default)
+        public async Task<IActionResult> Index(string? sort, int page = 1)
         {
-            var readings = await _db.MeterReadings
-                .Where(r => r.UserId == CurrentUserId)
-                .OrderByDescending(r => r.ReadingDate)
+            var query = _db.MeterReadings.Where(r => r.UserId == CurrentUserId);
+            var paging = ListPage.Create(sort, page, await query.CountAsync(),
+                new[] { "date_desc", "date_asc", "units_desc", "units_asc" });
+
+            query = paging.Sort switch
+            {
+                "date_asc" => query.OrderBy(r => r.ReadingDate),
+                "units_desc" => query.OrderByDescending(r => r.RemainingUnits).ThenByDescending(r => r.ReadingDate),
+                "units_asc" => query.OrderBy(r => r.RemainingUnits).ThenByDescending(r => r.ReadingDate),
+                _ => query.OrderByDescending(r => r.ReadingDate)
+            };
+
+            var readings = await query
+                .Skip((paging.Page - 1) * ListPage.PageSize)
+                .Take(ListPage.PageSize)
                 .ToListAsync();
+            ViewData["Paging"] = paging;
             return View(readings);
         }
 

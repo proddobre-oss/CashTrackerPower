@@ -1,6 +1,7 @@
 using System.Security.Claims;
 using CashPowerTracker.Data;
 using CashPowerTracker.Models;
+using CashPowerTracker.Models.ViewModels;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -21,13 +22,28 @@ namespace CashPowerTracker.Controllers
         // Id of the signed-in user (saved in the sign-in cookie).
         private int CurrentUserId => int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
 
-        // GET: /Purchases
-        public async Task<IActionResult> Index()
+        // GET: /Purchases?sort=amount_desc&page=2 (newest first, 10 per page by default)
+        public async Task<IActionResult> Index(string? sort, int page = 1)
         {
-            var purchases = await _db.TokenPurchases
-                .Where(p => p.UserId == CurrentUserId)
-                .OrderByDescending(p => p.PurchaseDate)
+            var query = _db.TokenPurchases.Where(p => p.UserId == CurrentUserId);
+            var paging = ListPage.Create(sort, page, await query.CountAsync(),
+                new[] { "date_desc", "date_asc", "amount_desc", "amount_asc", "units_desc", "units_asc" });
+
+            query = paging.Sort switch
+            {
+                "date_asc" => query.OrderBy(p => p.PurchaseDate).ThenBy(p => p.Id),
+                "amount_desc" => query.OrderByDescending(p => p.AmountPaid).ThenByDescending(p => p.PurchaseDate),
+                "amount_asc" => query.OrderBy(p => p.AmountPaid).ThenByDescending(p => p.PurchaseDate),
+                "units_desc" => query.OrderByDescending(p => p.UnitsReceived).ThenByDescending(p => p.PurchaseDate),
+                "units_asc" => query.OrderBy(p => p.UnitsReceived).ThenByDescending(p => p.PurchaseDate),
+                _ => query.OrderByDescending(p => p.PurchaseDate).ThenByDescending(p => p.Id)
+            };
+
+            var purchases = await query
+                .Skip((paging.Page - 1) * ListPage.PageSize)
+                .Take(ListPage.PageSize)
                 .ToListAsync();
+            ViewData["Paging"] = paging;
             return View(purchases);
         }
 

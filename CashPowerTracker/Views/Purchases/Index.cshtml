@@ -1,6 +1,11 @@
 @model List<CashPowerTracker.Models.TokenPurchase>
 @{
     ViewData["Title"] = "Purchases";
+    var paging = (CashPowerTracker.Models.ViewModels.ListPage)ViewData["Paging"]!;
+    // Column header link: click once to sort high-to-low (or newest first), again to reverse.
+    string NextSort(string column) => paging.Sort == column + "_desc" ? column + "_asc" : column + "_desc";
+    string Arrow(string column) => paging.Sort == column + "_desc" ? " ▼" : paging.Sort == column + "_asc" ? " ▲" : "";
+    string AriaSort(string column) => paging.Sort == column + "_desc" ? "descending" : paging.Sort == column + "_asc" ? "ascending" : "none";
 }
 <div class="card">
     <div class="card-header bg-white d-flex flex-wrap justify-content-between align-items-center gap-2 py-3">
@@ -19,11 +24,24 @@
     }
     else
     {
-        @* Laptops and tablets: table *@
+        @* Phones: choose the sort order from a list (the page reloads when it changes) *@
+        <form method="get" class="d-md-none px-3 pt-3">
+            <label for="sortPhone" class="form-label small text-secondary mb-1">Sort by</label>
+            <select id="sortPhone" name="sort" class="form-select form-select-sm" data-auto-submit>
+                    <option value="date_desc" selected="@(paging.Sort == "date_desc")">Newest first</option>
+                    <option value="date_asc" selected="@(paging.Sort == "date_asc")">Oldest first</option>
+                    <option value="amount_desc" selected="@(paging.Sort == "amount_desc")">Amount: highest first</option>
+                    <option value="amount_asc" selected="@(paging.Sort == "amount_asc")">Amount: lowest first</option>
+                    <option value="units_desc" selected="@(paging.Sort == "units_desc")">Units: most first</option>
+                    <option value="units_asc" selected="@(paging.Sort == "units_asc")">Units: fewest first</option>
+            </select>
+            <noscript><button type="submit" class="btn btn-sm btn-primary mt-2">Sort</button></noscript>
+        </form>
+        @* Laptops and tablets: table (click a column title to sort) *@
         <div class="table-responsive d-none d-md-block">
             <table class="table table-hover align-middle mb-0">
                 <thead>
-                    <tr><th>Purchase date</th><th class="text-end">Amount paid (RWF)</th><th class="text-end">Units received (kWh)</th><th class="text-end">Actions</th></tr>
+                    <tr><th aria-sort="@AriaSort("date")"><a class="sort-link" asp-route-sort="@NextSort("date")">Purchase date<span aria-hidden="true">@Arrow("date")</span></a></th><th class="text-end" aria-sort="@AriaSort("amount")"><a class="sort-link" asp-route-sort="@NextSort("amount")">Amount paid (RWF)<span aria-hidden="true">@Arrow("amount")</span></a></th><th class="text-end" aria-sort="@AriaSort("units")"><a class="sort-link" asp-route-sort="@NextSort("units")">Units received (kWh)<span aria-hidden="true">@Arrow("units")</span></a></th><th class="text-end">Actions</th></tr>
                 </thead>
                 <tbody>
                     @foreach (var p in Model)
@@ -60,5 +78,6 @@
                 </li>
             }
         </ul>
+        <partial name="_Pager" model="paging" />
     }
 </div>

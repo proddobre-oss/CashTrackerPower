@@ -62,3 +62,10 @@ window.addEventListener('pageshow', function (event) {
         });
     }
 });
+
+// Lists that reload as soon as an option is picked (e.g. "Sort by" on phones).
+document.querySelectorAll('select[data-auto-submit]').forEach(function (select) {
+    select.addEventListener('change', function () {
+        select.form.submit();
+    });
+});
