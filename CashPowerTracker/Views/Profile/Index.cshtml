@@ -1,0 +1,43 @@
+@model CashPowerTracker.Models.ViewModels.ProfileViewModel
+@{
+    ViewData["Title"] = "Profile";
+}
+<div class="row justify-content-center"><div class="col-md-8 col-lg-6">
+@* Your details: change the name shown in the menu *@
+<div class="card mb-4"><div class="card-body p-4">
+    <h2 class="h4 mb-3">Profile</h2>
+    <form asp-action="Index" method="post">
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+        <div class="mb-3">
+            <label class="form-label" for="emailShown">Email</label>
+            <input id="emailShown" class="form-control" value="@Model.Email" readonly />
+            <div class="form-text">Your email is used to sign in and cannot be changed.</div>
+        </div>
+        <div class="mb-3">
+            <label asp-for="FullName" class="form-label"></label>
+            <input asp-for="FullName" class="form-control" autocomplete="name" />
+            <span asp-validation-for="FullName" class="text-danger"></span>
+        </div>
+        <button type="submit" class="btn btn-primary">Save name</button>
+    </form>
+</div></div>
+
+@* Security: change password *@
+<div class="card mb-4"><div class="card-body p-4 d-flex flex-wrap justify-content-between align-items-center gap-3">
+    <div>
+        <h3 class="h5 mb-1">Password</h3>
+        <p class="text-secondary mb-0 small">Choose a new password of at least 6 characters.</p>
+    </div>
+    <a asp-action="ChangePassword" class="btn btn-outline-primary">Change password</a>
+</div></div>
+
+@* Danger zone: delete the account *@
+<div class="card border-danger"><div class="card-body p-4 d-flex flex-wrap justify-content-between align-items-center gap-3">
+    <div>
+        <h3 class="h5 mb-1 text-danger">Delete account</h3>
+        <p class="text-secondary mb-0 small">Removes your account and all your purchases and readings for good.</p>
+    </div>
+    <a asp-action="Delete" class="btn btn-outline-danger">Delete account</a>
+</div></div>
+</div></div>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

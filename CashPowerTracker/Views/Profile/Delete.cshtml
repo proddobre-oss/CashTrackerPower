@@ -1,0 +1,21 @@
+@model CashPowerTracker.Models.ViewModels.DeleteAccountViewModel
+@{
+    ViewData["Title"] = "Delete account";
+}
+<div class="row justify-content-center"><div class="col-md-8 col-lg-5">
+<div class="card border-danger"><div class="card-body p-4">
+    <h2 class="h4 mb-3 text-danger">Delete your account?</h2>
+    <p>This permanently deletes your account and <strong>all</strong> your token purchases and meter readings. It cannot be undone.</p>
+    <form asp-action="Delete" method="post">
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+        <div class="mb-3">
+            <label asp-for="Password" class="form-label">Enter your password to confirm</label>
+            <input asp-for="Password" class="form-control" autocomplete="current-password" />
+            <span asp-validation-for="Password" class="text-danger"></span>
+        </div>
+        <button type="submit" class="btn btn-danger" data-loading-text="Deleting…">Yes, delete my account</button>
+        <a asp-action="Index" class="btn btn-link">Cancel</a>
+    </form>
+</div></div>
+</div></div>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

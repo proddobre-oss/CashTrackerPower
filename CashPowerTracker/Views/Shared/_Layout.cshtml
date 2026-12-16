@@ -48,7 +48,7 @@
                     <ul class="navbar-nav align-items-md-center">
                         @if (User.Identity?.IsAuthenticated == true)
                         {
-                            <li class="nav-item"><span class="nav-link text-white-50">Hello, @User.Identity.Name</span></li>
+                            <li class="nav-item"><a class="nav-link @Active("Profile")" asp-controller="Profile" asp-action="Index" title="Your profile">Hello, @User.Identity.Name</a></li>
                             <li class="nav-item">
                                 <form asp-controller="Account" asp-action="Logout" method="post" class="d-inline">
                                     <button type="submit" class="btn btn-sm btn-outline-light ms-md-2">Sign out</button>
