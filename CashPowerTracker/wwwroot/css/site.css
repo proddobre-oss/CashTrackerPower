@@ -151,3 +151,85 @@ body {
     white-space: normal;
   }
 }
+
+/* Public landing page (Home page for visitors who are not signed in) */
+.landing-hero {
+  background: linear-gradient(135deg, var(--cpt-navy) 0%, var(--cpt-navy-light) 100%);
+  color: #fff;
+  padding: 2rem 1.5rem;
+}
+
+.landing-hero .lead {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.landing-brand {
+  color: var(--cpt-amber);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.landing-title {
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.landing-hero-icon {
+  color: var(--cpt-amber);
+  opacity: 0.9;
+}
+
+.landing-section-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--cpt-navy);
+}
+
+.landing-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(252, 163, 17, 0.15);
+  color: var(--cpt-navy);
+}
+
+.landing-step {
+  color: #b06d00;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.landing-feature {
+  border-top: 4px solid var(--cpt-amber);
+}
+
+.landing-feature h3 {
+  color: var(--cpt-navy);
+}
+
+.landing-cta {
+  background-color: var(--cpt-navy);
+  color: #fff;
+  padding: 2rem 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .landing-hero {
+    padding: 3.5rem 3rem;
+  }
+
+  .landing-title {
+    font-size: 2.5rem;
+  }
+
+  .landing-cta {
+    padding: 3rem;
+  }
+}

@@ -2,21 +2,153 @@
 @{
     ViewData["Title"] = "Dashboard";
 }
-@* Small header with the introduction *@
-<div class="card page-header mb-4">
-    <div class="card-body">
-        <h1 class="h3 mb-1">Cash Power Tracker</h1>
-        <p class="mb-0 text-secondary">Prepaid electricity runs out without warning. This app helps people who pay for it at home track their use and know when to buy more.</p>
-    </div>
-</div>
-
 @if (Model.Usage == null)
 {
-    <p><a asp-controller="Account" asp-action="Login" class="btn btn-primary">Sign in</a>
-       <a asp-controller="Account" asp-action="Register" class="btn btn-outline-primary">Register</a></p>
+    @* ===== PUBLIC LANDING PAGE: shown only to visitors who are not signed in ===== *@
+
+    @* 1. Hero: project name, headline, short introduction and the two main buttons *@
+    <section class="landing-hero rounded-4 mb-4">
+        <div class="row align-items-center g-4">
+            <div class="col-lg-7">
+                <p class="landing-brand mb-2">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16" class="me-1" aria-hidden="true">
+                        <path d="M11.251.068a.5.5 0 0 1 .227.58L9.677 6.5H13a.5.5 0 0 1 .364.843l-8 8.5a.5.5 0 0 1-.842-.49L6.323 9.5H3a.5.5 0 0 1-.364-.843l8-8.5a.5.5 0 0 1 .615-.09z" />
+                    </svg>
+                    Cash Power Tracker
+                </p>
+                <h1 class="landing-title mb-3">Never let your prepaid electricity run out without warning</h1>
+                <p class="lead mb-4">Cash Power Tracker helps people who pay for electricity at home track the units they buy and use, and know when it is time to buy more.</p>
+                <div class="d-flex flex-wrap gap-2">
+                    <a asp-controller="Account" asp-action="Register" class="btn btn-accent btn-lg">Create free account</a>
+                    <a asp-controller="Account" asp-action="Login" class="btn btn-outline-light btn-lg">Sign in</a>
+                </div>
+            </div>
+            @* Big lightning icon, hidden on small phones to save space *@
+            <div class="col-lg-5 d-none d-lg-flex justify-content-center">
+                <svg xmlns="http://www.w3.org/2000/svg" width="180" height="180" fill="currentColor" viewBox="0 0 16 16" class="landing-hero-icon" aria-hidden="true">
+                    <path d="M11.251.068a.5.5 0 0 1 .227.58L9.677 6.5H13a.5.5 0 0 1 .364.843l-8 8.5a.5.5 0 0 1-.842-.49L6.323 9.5H3a.5.5 0 0 1-.364-.843l8-8.5a.5.5 0 0 1 .615-.09z" />
+                </svg>
+            </div>
+        </div>
+    </section>
+
+    @* 2. The problem: why people lose track of their units and money *@
+    <section class="card page-header mb-5">
+        <div class="card-body">
+            <h2 class="h5 mb-2">The problem</h2>
+            <p class="mb-0 text-secondary">With prepaid electricity it is easy to forget how many units are left and how much money you have spent on tokens. Often the power simply goes off at a bad time, with no warning that it was about to run out.</p>
+        </div>
+    </section>
+
+    @* 3. How it works: three simple steps, each with a small inline SVG icon *@
+    <section class="mb-5">
+        <h2 class="landing-section-title text-center mb-4">How it works</h2>
+        <div class="row g-3">
+            @* Step 1: record the tokens you buy (receipt icon) *@
+            <div class="col-md-4">
+                <div class="card h-100 text-center"><div class="card-body p-4">
+                    <div class="landing-icon mx-auto mb-3">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2z" /><path d="M9 8h6M9 12h6M9 16h3" />
+                        </svg>
+                    </div>
+                    <div class="landing-step mb-1">Step 1</div>
+                    <h3 class="h6 mb-2">Record the tokens you buy</h3>
+                    <p class="small text-secondary mb-0">Enter the date, the money you paid and the units you received.</p>
+                </div></div>
+            </div>
+            @* Step 2: record your meter reading (gauge icon) *@
+            <div class="col-md-4">
+                <div class="card h-100 text-center"><div class="card-body p-4">
+                    <div class="landing-icon mx-auto mb-3">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M3 17a9 9 0 1 1 18 0" /><path d="M12 17l4-5" /><circle cx="12" cy="17" r="1" />
+                        </svg>
+                    </div>
+                    <div class="landing-step mb-1">Step 2</div>
+                    <h3 class="h6 mb-2">Record your meter reading</h3>
+                    <p class="small text-secondary mb-0">Type in the units your meter shows are left.</p>
+                </div></div>
+            </div>
+            @* Step 3: see days left and get a reminder (bell icon) *@
+            <div class="col-md-4">
+                <div class="card h-100 text-center"><div class="card-body p-4">
+                    <div class="landing-icon mx-auto mb-3">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z" /><path d="M10 21h4" />
+                        </svg>
+                    </div>
+                    <div class="landing-step mb-1">Step 3</div>
+                    <h3 class="h6 mb-2">See your days left and get a reminder</h3>
+                    <p class="small text-secondary mb-0">The app works out how long your units will last and warns you in time.</p>
+                </div></div>
+            </div>
+        </div>
+    </section>
+
+    @* 4. What you get: six small cards listing the main features *@
+    <section class="mb-5">
+        <h2 class="landing-section-title text-center mb-4">What you get</h2>
+        <div class="row g-3">
+            <div class="col-sm-6 col-lg-4">
+                <div class="card h-100 landing-feature"><div class="card-body">
+                    <h3 class="h6 mb-1">Daily use average</h3>
+                    <p class="small text-secondary mb-0">See how many units (kWh) you use on an average day.</p>
+                </div></div>
+            </div>
+            <div class="col-sm-6 col-lg-4">
+                <div class="card h-100 landing-feature"><div class="card-body">
+                    <h3 class="h6 mb-1">Days left and run-out date</h3>
+                    <p class="small text-secondary mb-0">Know how many days your units will last and the date they finish.</p>
+                </div></div>
+            </div>
+            <div class="col-sm-6 col-lg-4">
+                <div class="card h-100 landing-feature"><div class="card-body">
+                    <h3 class="h6 mb-1">Reminder before units finish</h3>
+                    <p class="small text-secondary mb-0">Get a warning a few days before you run out. You choose how many.</p>
+                </div></div>
+            </div>
+            <div class="col-sm-6 col-lg-4">
+                <div class="card h-100 landing-feature"><div class="card-body">
+                    <h3 class="h6 mb-1">Monthly summary</h3>
+                    <p class="small text-secondary mb-0">See the money you spent and the units you bought each month.</p>
+                </div></div>
+            </div>
+            <div class="col-sm-6 col-lg-4">
+                <div class="card h-100 landing-feature"><div class="card-body">
+                    <h3 class="h6 mb-1">Edit and delete your records</h3>
+                    <p class="small text-secondary mb-0">Fix a mistake at any time by changing or removing a record.</p>
+                </div></div>
+            </div>
+            <div class="col-sm-6 col-lg-4">
+                <div class="card h-100 landing-feature"><div class="card-body">
+                    <h3 class="h6 mb-1">Your data is private</h3>
+                    <p class="small text-secondary mb-0">Only you can see your records, and passwords are stored hashed.</p>
+                </div></div>
+            </div>
+        </div>
+    </section>
+
+    @* 5. Final call to action: the same two buttons again *@
+    <section class="landing-cta rounded-4 text-center">
+        <h2 class="h4 mb-2">Start tracking your electricity today</h2>
+        <p class="mb-4">It is free and takes less than a minute to sign up.</p>
+        <div class="d-flex flex-wrap justify-content-center gap-2">
+            <a asp-controller="Account" asp-action="Register" class="btn btn-accent btn-lg">Create free account</a>
+            <a asp-controller="Account" asp-action="Login" class="btn btn-outline-light btn-lg">Sign in</a>
+        </div>
+    </section>
 }
 else
 {
+    @* Small header with the introduction *@
+    <div class="card page-header mb-4">
+        <div class="card-body">
+            <h1 class="h3 mb-1">Cash Power Tracker</h1>
+            <p class="mb-0 text-secondary">Prepaid electricity runs out without warning. This app helps people who pay for it at home track their use and know when to buy more.</p>
+        </div>
+    </div>
+
     @if (Model.Reminder != null)
     {
         <div class="alert alert-warning reminder-banner shadow-sm d-flex align-items-center" role="alert">
