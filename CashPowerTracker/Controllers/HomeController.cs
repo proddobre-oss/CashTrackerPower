@@ -39,6 +39,9 @@ namespace CashPowerTracker.Controllers
                         .Take(10)
                         .ToListAsync();
                     model.RecentReadings = latest.OrderBy(r => r.ReadingDate).ToList();
+
+                    model.PurchaseCount = await _db.TokenPurchases.CountAsync(p => p.UserId == userId);
+                    model.ReadingCount = await _db.MeterReadings.CountAsync(r => r.UserId == userId);
                 }
             }
             return View(model);

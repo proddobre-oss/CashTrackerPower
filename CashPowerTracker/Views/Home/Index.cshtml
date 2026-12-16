@@ -164,7 +164,59 @@ else
         <a asp-controller="Readings" asp-action="Create" class="btn btn-primary">Record reading</a>
     </div>
 
-    @if (!Model.Usage.HasEnoughData)
+    @if (!Model.Usage.HasEnoughData && (Model.PurchaseCount == 0 || Model.ReadingCount < 2))
+    {
+        @* "Get started" checklist for new users: each step is ticked when it is done *@
+        var steps = new[]
+        {
+            (Done: Model.PurchaseCount > 0, Title: "Record a token purchase", Text: "Enter the money you paid and the units you received.", Controller: "Purchases", Button: "Record purchase"),
+            (Done: Model.ReadingCount >= 1, Title: "Record your meter reading", Text: "Type in the units your meter shows are left today.", Controller: "Readings", Button: "Record reading"),
+            (Done: Model.ReadingCount >= 2, Title: "Record a second reading a few days later", Text: "With 2 readings the app can work out your daily use and days left.", Controller: "Readings", Button: "Record reading")
+        };
+        int doneCount = steps.Count(s => s.Done);
+        <div class="card getting-started">
+            <div class="card-body p-4">
+                <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+                    <h2 class="h5 mb-0">Get started</h2>
+                    <span class="small text-secondary">@doneCount of @steps.Length done</span>
+                </div>
+                <div class="progress days-progress mb-4" role="progressbar" aria-label="Steps done"
+                     aria-valuenow="@doneCount" aria-valuemin="0" aria-valuemax="@steps.Length">
+                    <div class="progress-bar bg-warning" style="width: @(doneCount * 100 / steps.Length)%"></div>
+                </div>
+                <ol class="list-unstyled mb-0">
+                    @for (int i = 0; i < steps.Length; i++)
+                    {
+                        var step = steps[i];
+                        @* The first step that is not done yet gets the button *@
+                        bool isNext = !step.Done && steps.Take(i).All(s => s.Done);
+                        <li class="d-flex gap-3 @(i < steps.Length - 1 ? "mb-3" : "")">
+                            <div class="step-badge @(step.Done ? "step-done" : "")">
+                                @if (step.Done)
+                                {
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10" /></svg>
+                                    <span class="visually-hidden">Done:</span>
+                                }
+                                else
+                                {
+                                    @(i + 1)
+                                }
+                            </div>
+                            <div class="flex-grow-1">
+                                <div class="fw-semibold @(step.Done ? "text-secondary text-decoration-line-through" : "")">@step.Title</div>
+                                <div class="small text-secondary">@step.Text</div>
+                                @if (isNext)
+                                {
+                                    <a asp-controller="@step.Controller" asp-action="Create" class="btn btn-accent btn-sm mt-2">@step.Button</a>
+                                }
+                            </div>
+                        </li>
+                    }
+                </ol>
+            </div>
+        </div>
+    }
+    else if (!Model.Usage.HasEnoughData)
     {
         <div class="alert alert-info shadow-sm">@Model.Usage.Message</div>
     }

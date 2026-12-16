@@ -308,3 +308,26 @@ body {
   font-weight: 600;
   color: var(--cpt-navy);
 }
+
+/* Dashboard: "Get started" checklist for new users */
+.getting-started {
+  border-left: 4px solid var(--cpt-amber);
+}
+
+.step-badge {
+  flex-shrink: 0;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  background-color: rgba(252, 163, 17, 0.15);
+  color: var(--cpt-navy);
+}
+
+.step-badge.step-done {
+  background-color: var(--bs-success);
+  color: #fff;
+}
