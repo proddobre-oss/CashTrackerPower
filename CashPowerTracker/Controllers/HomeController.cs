@@ -5,6 +5,7 @@ using CashPowerTracker.Models;
 using CashPowerTracker.Models.ViewModels;
 using CashPowerTracker.Services;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 
 namespace CashPowerTracker.Controllers
 {
@@ -30,6 +31,14 @@ namespace CashPowerTracker.Controllers
                     model.ThresholdDays = user.ReminderThresholdDays;
                     model.Usage = await UsageCalculator.ForUserAsync(_db, userId);
                     model.Reminder = UsageCalculator.GetReminder(model.Usage, user.ReminderThresholdDays);
+
+                    // Last 10 readings for the chart, shown oldest to newest.
+                    var latest = await _db.MeterReadings
+                        .Where(r => r.UserId == userId)
+                        .OrderByDescending(r => r.ReadingDate)
+                        .Take(10)
+                        .ToListAsync();
+                    model.RecentReadings = latest.OrderBy(r => r.ReadingDate).ToList();
                 }
             }
             return View(model);

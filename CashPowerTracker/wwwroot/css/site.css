@@ -233,3 +233,63 @@ body {
     padding: 3rem;
   }
 }
+
+/* Dashboard: days-left progress bar */
+.days-progress {
+  height: 0.6rem;
+}
+
+/* Dashboard: bar chart of units left at each reading */
+.usage-chart {
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  gap: 0.5rem;
+  height: 200px;
+}
+
+.usage-col {
+  flex: 1 1 0;
+  min-width: 0;
+  max-width: 6rem;
+  display: flex;
+  flex-direction: column;
+  text-align: center;
+}
+
+.usage-value,
+.usage-date {
+  font-size: 0.75rem;
+  color: #5c6370;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.usage-bar-area {
+  flex: 1;
+  display: flex;
+  align-items: flex-end;
+  border-bottom: 2px solid #d5dbe5;
+}
+
+.usage-bar {
+  width: 100%;
+  min-height: 2px;
+  background-color: var(--cpt-navy-light);
+  border-radius: 0.35rem 0.35rem 0 0;
+}
+
+.usage-bar-latest {
+  background-color: var(--cpt-amber);
+}
+
+@media (max-width: 576px) {
+  .usage-chart {
+    gap: 0.25rem;
+  }
+
+  .usage-value,
+  .usage-date {
+    font-size: 0.65rem;
+  }
+}

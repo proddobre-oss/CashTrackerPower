@@ -171,6 +171,8 @@ else
     else
     {
         bool low = Model.Usage.DaysLeft <= Model.ThresholdDays;
+        int barDays = Math.Clamp(Model.Usage.DaysLeft, 0, 30);
+        string barColor = low ? "bg-danger" : Model.Usage.DaysLeft <= Model.ThresholdDays * 2 ? "bg-warning" : "bg-success";
         <div class="row g-3">
             @* Days left: the largest card, red when at or below the threshold, green otherwise *@
             <div class="col-lg-4">
@@ -178,6 +180,13 @@ else
                     <div class="card-body text-center d-flex flex-column justify-content-center">
                         <div class="stat-label">Days left</div>
                         <div class="stat-big my-2 @(low ? "text-danger" : "text-success")">@Model.Usage.DaysLeft</div>
+                        @* Progress bar: how full a 30-day period the days left would fill.
+                           Red at or below the threshold, amber up to twice the threshold, green otherwise. *@
+                        <div class="progress days-progress mt-2" role="progressbar" aria-label="Days left out of 30"
+                             aria-valuenow="@barDays" aria-valuemin="0" aria-valuemax="30">
+                            <div class="progress-bar @barColor" style="width: @(barDays * 100 / 30)%"></div>
+                        </div>
+                        <div class="small text-secondary mt-1">Out of 30 days</div>
                     </div>
                 </div>
             </div>
@@ -213,6 +222,32 @@ else
                             <div class="stat-value">@Model.ThresholdDays days</div>
                         </div></div>
                     </div>
+                </div>
+            </div>
+        </div>
+    }
+    @* Chart: units left on the meter at each of the last readings (simple CSS bars, no library) *@
+    @if (Model.RecentReadings.Count >= 2)
+    {
+        decimal maxUnits = Model.RecentReadings.Max(r => r.RemainingUnits ?? 0);
+        if (maxUnits <= 0) { maxUnits = 1; }
+        <div class="card mt-4">
+            <div class="card-body">
+                <h2 class="h6 stat-label mb-3">Units left at each reading (kWh)</h2>
+                <div class="usage-chart" role="img" aria-label="Bar chart of units left at your last @Model.RecentReadings.Count readings">
+                    @for (int i = 0; i < Model.RecentReadings.Count; i++)
+                    {
+                        var r = Model.RecentReadings[i];
+                        decimal units = r.RemainingUnits ?? 0;
+                        bool isLatest = i == Model.RecentReadings.Count - 1;
+                        <div class="usage-col" title="@r.ReadingDate.ToString("dd MMM yyyy"): @units.ToString("N2") kWh">
+                            <div class="usage-value">@units.ToString("0.#")</div>
+                            <div class="usage-bar-area">
+                                <div class="usage-bar @(isLatest ? "usage-bar-latest" : "")" style="height: @((int)(units * 100 / maxUnits))%"></div>
+                            </div>
+                            <div class="usage-date">@r.ReadingDate.ToString("dd")<br />@r.ReadingDate.ToString("MMM")</div>
+                        </div>
+                    }
                 </div>
             </div>
         </div>

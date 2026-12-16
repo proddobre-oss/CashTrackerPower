@@ -8,5 +8,8 @@ namespace CashPowerTracker.Models.ViewModels
         public UsageResult? Usage { get; set; }
         public string? Reminder { get; set; }
         public int ThresholdDays { get; set; }
+
+        // Latest meter readings (oldest first), used for the chart.
+        public List<MeterReading> RecentReadings { get; set; } = new();
     }
 }
